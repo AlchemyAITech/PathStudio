@@ -81,6 +81,9 @@ results/
 outputs/
 out/
 tmp/
+*.pt
+*.pth
+*.onnx
 
 # Media files (ignore large media files unless specifically tracked)
 *.mp4

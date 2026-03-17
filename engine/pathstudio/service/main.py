@@ -10,10 +10,10 @@ try:
 except ImportError:
     cv2 = None
 
-from cellstudio.service.schemas import InferenceResponse, TaskResponse, BBoxResponse
-from cellstudio.deploy.inferencer import ONNXInferencer
+from pathstudio.service.schemas import InferenceResponse, TaskResponse, BBoxResponse
+from pathstudio.deploy.inferencer import ONNXInferencer
 
-app = FastAPI(title="CellStudio API Service", version="1.0.0")
+app = FastAPI(title="PathStudio API Service", version="1.0.0")
 
 # Allow Web UI origins
 app.add_middleware(
@@ -93,7 +93,7 @@ async def predict_image(
 def _background_train_task(task_type: str, dataset_schema_path: str, save_dir: str):
     """
     Simulated background task executor. 
-    In Phase 3/4, this will invoke CellStudio Engine via CLI or Python API 
+    In Phase 3/4, this will invoke PathStudio Engine via CLI or Python API 
     and push progress to Redis/Celery.
     """
     print(f"[Celery/Background Worker] Starting training task: {task_type}")

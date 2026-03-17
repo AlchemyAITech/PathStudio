@@ -1,5 +1,5 @@
 import pytest
-from cellstudio.engine.hooks import HookManager, BaseHook
+from pathstudio.engine.hooks import HookManager, BaseHook
 
 class DummyHook(BaseHook):
     def __init__(self):

@@ -1,16 +1,16 @@
 import os
 from omegaconf import DictConfig
-from cellstudio.backends.base.adapter import BaseBackendAdapter
+from pathstudio.backends.base.adapter import BaseBackendAdapter
 
 class YoloAdapter(BaseBackendAdapter):
     """
     Adapter for Ultralytics YOLOv8/v11.
-    Wraps the YOLO class to conform strictly to the CellStudio BaseBackendAdapter protocol.
+    Wraps the YOLO class to conform strictly to the PathStudio BaseBackendAdapter protocol.
     """
     
     def __init__(self, config: DictConfig):
         # We delay import specifically so that if ultralytics is not installed, 
-        # CellStudio core won't crash unless YOLO is strictly requested.
+        # PathStudio core won't crash unless YOLO is strictly requested.
         try:
             from ultralytics import YOLO
             self._YOLO_CLASS = YOLO
@@ -35,12 +35,12 @@ class YoloAdapter(BaseBackendAdapter):
     def train(self, data_path: str, **kwargs) -> dict:
         """
         Executes YOLO training process.
-        Maps CellStudio's unified train configs to YOLO arguments.
+        Maps PathStudio's unified train configs to YOLO arguments.
         Allows passing JSON data schema instead of tight-coupled YAML.
         """
-        # If the input is our CellStudio JSON, format it to YOLO first
+        # If the input is our PathStudio JSON, format it to YOLO first
         if data_path.endswith('.json'):
-            from cellstudio.backends.ultralytics_yolo.formatter import YoloDataFormatter
+            from pathstudio.backends.ultralytics_yolo.formatter import YoloDataFormatter
             formatter = YoloDataFormatter(output_dir=self.config.training.save_dir)
             data_yaml_path = formatter.format_from_json(data_path, task_type=self.config.task)
         else:
@@ -60,7 +60,7 @@ class YoloAdapter(BaseBackendAdapter):
         # Override with any custom kwargs directly passed via Engine layer
         train_args.update(kwargs)
         
-        # Bridge YOLO's internal callbacks to CellStudio's HookManager
+        # Bridge YOLO's internal callbacks to PathStudio's HookManager
         def on_train_epoch_end(trainer):
             metrics = {k: v for k, v in trainer.metrics.items()}
             self.hook_manager.trigger("on_epoch_end", self, epoch=trainer.epoch, metrics=metrics)
@@ -87,7 +87,7 @@ class YoloAdapter(BaseBackendAdapter):
     def evaluate(self, data_path: str, **kwargs) -> dict:
         """Executes YOLO evaluation."""
         if data_path.endswith('.json'):
-            from cellstudio.backends.ultralytics_yolo.formatter import YoloDataFormatter
+            from pathstudio.backends.ultralytics_yolo.formatter import YoloDataFormatter
             formatter = YoloDataFormatter(output_dir=self.config.training.save_dir)
             data_yaml_path = formatter.format_from_json(data_path, task_type=self.config.task)
         else:

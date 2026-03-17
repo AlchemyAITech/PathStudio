@@ -1,7 +1,7 @@
-# CellStudio 🔬
+# PathStudio 🔬
 *(Top-Tier Pathology AI Engine)*
 
-CellStudio is a highly decoupled, medical-grade Deep Learning Engine built for pathologists, researchers, and No-Code Visual Deployments. It completely abstracts away framework-specific boilerplate (PyTorch, Ultralytics YOLO) behind a robust Plugin Adapter pattern, scaling seamlessly from 512px classification patches to 150,000px Gigapixel Whole Slide Images (WSIs).
+PathStudio is a highly decoupled, medical-grade Deep Learning Engine built for pathologists, researchers, and No-Code Visual Deployments. It completely abstracts away framework-specific boilerplate (PyTorch, Ultralytics YOLO) behind a robust Plugin Adapter pattern, scaling seamlessly from 512px classification patches to 150,000px Gigapixel Whole Slide Images (WSIs).
 
 ## 🌟 Core Architecture & Moats (Features)
 
@@ -17,8 +17,8 @@ CellStudio is a highly decoupled, medical-grade Deep Learning Engine built for p
 ## 📁 Repository Structure
 
 ```text
-CellStudio/
-├── cellstudio/
+PathStudio/
+├── pathstudio/
 │   ├── datasets/          # Universal JSON Schema & Converters (Cellpose, MIDO)
 │   ├── engine/            # Core Runtime, HookManager, WSI_Processor, Inferencer
 │   ├── configs/           # Strict OmegaConf Schema Validations
@@ -33,8 +33,8 @@ CellStudio/
 
 1. Create Environment
 ```bash
-conda create -n cellstudio python=3.10 -y
-conda activate cellstudio
+conda create -n pathstudio python=3.10 -y
+conda activate pathstudio
 ```
 2. Install Dependencies
 ```bash

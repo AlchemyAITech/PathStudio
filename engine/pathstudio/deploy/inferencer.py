@@ -10,7 +10,7 @@ except ImportError:
 class ONNXInferencer:
     """
     Lightweight, dependency-free (except ONNXRuntime and Numpy) inferencer 
-    for deploying CellStudio models into production environments without 
+    for deploying PathStudio models into production environments without 
     heavy training framework payloads (like PyTorch or Ultralytics).
     """
     

@@ -1,7 +1,7 @@
 from omegaconf import DictConfig
-from cellstudio.backends.ultralytics_yolo.adapter import YoloAdapter
+from pathstudio.backends.ultralytics_yolo.adapter import YoloAdapter
 
-from cellstudio.backends.pytorch_timm.adapter import TimmAdapter
+from pathstudio.backends.pytorch_timm.adapter import TimmAdapter
 
 class BackendAdapterRegistry:
     """Registry for dynamically routing tasks to the correct Backend Adapter."""

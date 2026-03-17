@@ -1,6 +1,6 @@
 import argparse
-from cellstudio.configs.schema import load_config
-from cellstudio.engine.exporter import Exporter
+from pathstudio.configs.schema import load_config
+from pathstudio.engine.exporter import Exporter
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Export a model for deployment")

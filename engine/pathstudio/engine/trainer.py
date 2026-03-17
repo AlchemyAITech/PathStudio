@@ -1,10 +1,10 @@
 import os
 from omegaconf import DictConfig
-from cellstudio.backends.registry import BackendAdapterRegistry
+from pathstudio.backends.registry import BackendAdapterRegistry
 
 class Trainer:
     """
-    Unified Trainer interface for CellStudio.
+    Unified Trainer interface for PathStudio.
     Automatically routes the task to configured backends (e.g., YoloAdapter, UnetAdapter).
     """
     
@@ -26,12 +26,12 @@ class Trainer:
         
         # System-Level Hook Injection
         # E.g. attach the RemoteProgressHook if we are running in a deployed environment
-        from cellstudio.engine.hooks import RemoteProgressHook
+        from pathstudio.engine.hooks import RemoteProgressHook
         job_id = self.config.get("job_id", "local_run")
         progress_hook = RemoteProgressHook(job_id=job_id)
         adapter.register_hook(progress_hook)
         
-        # Data logic: Prefer CellStudio unified JSON over fallback data.yaml
+        # Data logic: Prefer PathStudio unified JSON over fallback data.yaml
         json_path = os.path.join(self.config.data.data_dir, "dataset.json") # Default standard name
         yaml_path = os.path.join(self.config.data.data_dir, "data.yaml")
         

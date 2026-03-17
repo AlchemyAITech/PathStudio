@@ -3,14 +3,14 @@ import tempfile
 from omegaconf import DictConfig
 from typing import Dict, Any
 
-from cellstudio.backends.base.adapter import BaseBackendAdapter
-from cellstudio.datasets.schema import CellDatasetConfig
+from pathstudio.backends.base.adapter import BaseBackendAdapter
+from pathstudio.datasets.schema import CellDatasetConfig
 
 class TimmAdapter(BaseBackendAdapter):
     """
     Adapter for PyTorch Image Models (timm).
     Provides classification training, evaluation, and export capabilities 
-    conforming strictly to the CellStudio BaseBackendAdapter protocol.
+    conforming strictly to the PathStudio BaseBackendAdapter protocol.
     """
     def __init__(self, config: DictConfig):
         try:
@@ -54,11 +54,11 @@ class TimmAdapter(BaseBackendAdapter):
 
     def train(self, data_path: str, **kwargs) -> Dict[str, Any]:
         """
-        Executes native PyTorch/Timm training loop driven by CellStudio configs.
-        Expects a CellStudio JSON schema dataset.
+        Executes native PyTorch/Timm training loop driven by PathStudio configs.
+        Expects a PathStudio JSON schema dataset.
         """
         if not data_path.endswith('.json'):
-            raise ValueError(f"TimmAdapter expects a standard CellStudio .json schema, got {data_path}")
+            raise ValueError(f"TimmAdapter expects a standard PathStudio .json schema, got {data_path}")
             
         print(f"[TimmAdapter] Loading dataset from {data_path}")
         dataset_config = CellDatasetConfig.load(data_path)

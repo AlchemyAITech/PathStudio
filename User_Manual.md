@@ -1,9 +1,9 @@
-# CellStudio 用户手册 (User Manual)
+# PathStudio 用户手册 (User Manual)
 
-欢迎使用 **CellStudio**！本手册将指导您如何快速启动系统，并详细罗列服务端（Server）和算法端（Engine）的核心 API 接口调用方式。
+欢迎使用 **PathStudio**！本手册将指导您如何快速启动系统，并详细罗列服务端（Server）和算法端（Engine）的核心 API 接口调用方式。
 
 ## 一、系统形态与运行架构
-CellStudio 是一个 **混合异构微服务平台 (Hybrid Microservices)**：
+PathStudio 是一个 **混合异构微服务平台 (Hybrid Microservices)**：
 - **Web 端** (`web/`): Vue 3 无代码可视化交互界面。
 - **业务中台** (`server/`): Java Spring Boot (或 FastAPI)，负责提供标准的 RESTful API。
 - **算法引擎 Worker** (`engine/`): Python 节点，处理高密度的 GPU 病理切片张量运算。

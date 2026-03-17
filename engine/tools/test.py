@@ -1,9 +1,9 @@
 import argparse
-from cellstudio.configs.schema import load_config
-from cellstudio.engine.tester import Tester
+from pathstudio.configs.schema import load_config
+from pathstudio.engine.tester import Tester
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Test a CellStudio model")
+    parser = argparse.ArgumentParser(description="Test a PathStudio model")
     parser.add_argument("--config", type=str, required=True, help="Path to the training/eval configuration file (.yaml)")
     parser.add_argument("--weights", type=str, required=True, help="Path to the model weights")
     parser.add_argument("--device", type=str, default="cuda", help="Device to evaluate on (e.g., cuda, cpu)")

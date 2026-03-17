@@ -1,5 +1,5 @@
 from omegaconf import DictConfig
-from cellstudio.backends.registry import BackendAdapterRegistry
+from pathstudio.backends.registry import BackendAdapterRegistry
 
 class Exporter:
     """Unified module entry to export PyTorch or other backend weights to ONNX/TRT."""

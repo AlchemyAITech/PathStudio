@@ -1,9 +1,9 @@
 import argparse
-from cellstudio.configs.schema import load_config
-from cellstudio.engine.trainer import Trainer
+from pathstudio.configs.schema import load_config
+from pathstudio.engine.trainer import Trainer
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Train a CellStudio model")
+    parser = argparse.ArgumentParser(description="Train a PathStudio model")
     parser.add_argument("--config", type=str, required=True, help="Path to the training configuration file (.yaml)")
     parser.add_argument("--device", type=str, default="cuda", help="Device to train on (e.g., cuda, cpu)")
     return parser.parse_args()

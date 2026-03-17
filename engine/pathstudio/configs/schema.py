@@ -31,7 +31,7 @@ class TrainConfig:
     save_dir: str = "./runs"
 
 @dataclass
-class CellStudioConfig:
+class PathStudioConfig:
     task: str = "detection"         # classification, detection, segmentation
     env: EnvironmentConfig = EnvironmentConfig()
     data: DataConfig = DataConfig()
@@ -40,7 +40,7 @@ class CellStudioConfig:
 
 def get_default_config() -> DictConfig:
     """Returns the structured default configuration schema."""
-    return OmegaConf.structured(CellStudioConfig)
+    return OmegaConf.structured(PathStudioConfig)
 
 def load_config(cfg_path: str) -> DictConfig:
     """Loads a yaml config and merges it with the strict schema."""

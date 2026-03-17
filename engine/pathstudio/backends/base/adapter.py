@@ -11,7 +11,7 @@ class BaseBackendAdapter(ABC):
     def __init__(self, config: Dict):
         self.config = config
         self.model = self._build_model()
-        from cellstudio.engine.hooks import HookManager
+        from pathstudio.engine.hooks import HookManager
         self.hook_manager = HookManager()
         
     def register_hook(self, hook: Any):

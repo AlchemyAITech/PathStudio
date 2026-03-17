@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from cellstudio.utils.wsi_processor import WSIProcessor
+from pathstudio.utils.wsi_processor import WSIProcessor
 
 def test_wsi_processor_sliding_window():
     processor = WSIProcessor(tile_size=512, overlap=64)

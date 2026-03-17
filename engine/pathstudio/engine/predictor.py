@@ -1,5 +1,5 @@
 from omegaconf import DictConfig
-from cellstudio.backends.registry import BackendAdapterRegistry
+from pathstudio.backends.registry import BackendAdapterRegistry
 
 class Predictor:
     """Unified Predictor interface for batch inference across adapters."""

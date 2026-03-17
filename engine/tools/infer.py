@@ -17,7 +17,7 @@ def main():
     
     # 1. Initialize Inferencer
     if args.task == "classification":
-        from cellstudio.engine.inferencer import ClassificationONNXInferencer
+        from pathstudio.engine.inferencer import ClassificationONNXInferencer
         print(f"[DEPLOY] Loading {args.model} on {args.device}...")
         t_init = time.perf_counter()
         inferencer = ClassificationONNXInferencer(args.model, args.device)

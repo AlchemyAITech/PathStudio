@@ -2,11 +2,11 @@ import os
 import yaml
 from pathlib import Path
 from typing import Dict
-from cellstudio.datasets.schema import CellDatasetConfig
+from pathstudio.datasets.schema import CellDatasetConfig
 
 class YoloDataFormatter:
     """
-    Translates CellStudio JSON Schema standard dataset into Ultralytics YOLO temporary format.
+    Translates PathStudio JSON Schema standard dataset into Ultralytics YOLO temporary format.
     YOLO requires images in an images/ folder and corresponding .txt labels in labels/.
     This isolates YOLO-specific formats from the rest of the generic architecture.
     """
@@ -15,7 +15,7 @@ class YoloDataFormatter:
         
     def format_from_json(self, json_path: str, task_type: str = "detect") -> str:
         """
-        Takes a CellStudio JSON file and writes out YOLO-compliant symlinks/copies and data.yaml.
+        Takes a PathStudio JSON file and writes out YOLO-compliant symlinks/copies and data.yaml.
         Returns path to the generated data.yaml.
         """
         config = CellDatasetConfig.load(json_path)

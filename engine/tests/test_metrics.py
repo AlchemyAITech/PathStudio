@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from cellstudio.utils.metrics import MedicalMetrics
+from pathstudio.utils.metrics import MedicalMetrics
 
 def test_kappa():
     y_true = np.array([0, 1, 2, 2, 0])

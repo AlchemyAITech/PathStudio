@@ -1,9 +1,9 @@
 import argparse
-from cellstudio.configs.schema import load_config
-from cellstudio.engine.predictor import Predictor
+from pathstudio.configs.schema import load_config
+from pathstudio.engine.predictor import Predictor
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Predict on images using a CellStudio model")
+    parser = argparse.ArgumentParser(description="Predict on images using a PathStudio model")
     parser.add_argument("--config", type=str, required=True, help="Configuration file (defining task, pre/post processing)")
     parser.add_argument("--source", type=str, required=True, help="Path to images or a directory of images")
     parser.add_argument("--weights", type=str, required=True, help="Path to model weights")

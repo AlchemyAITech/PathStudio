@@ -1,0 +1,85 @@
+version: '3.8'
+
+services:
+  # ----------------------------------------
+  # Web Client (Vue 3 Node.js)
+  # ----------------------------------------
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: cellstudio-web
+    ports:
+      - "3000:80"
+    depends_on:
+      - server
+    networks:
+      - cellstudio_net
+    restart: unless-stopped
+
+  # ----------------------------------------
+  # Business Server (Java Spring Boot)
+  # ----------------------------------------
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: cellstudio-server
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - DB_URL=jdbc:postgresql://db:5432/cellstudio
+      - ENGINE_RPC_URL=http://engine:8000
+    depends_on:
+      - db
+      - engine
+    networks:
+      - cellstudio_net
+    restart: unless-stopped
+
+  # ----------------------------------------
+  # AI Engine Worker (Python FastAPI + ONNX)
+  # ----------------------------------------
+  engine:
+    build:
+      context: ./engine
+      dockerfile: Dockerfile
+    container_name: cellstudio-engine
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./runs:/app/runs
+    networks:
+      - cellstudio_net
+    restart: unless-stopped
+
+  # ----------------------------------------
+  # Databases & Storage
+  # ----------------------------------------
+  db:
+    image: postgres:15-alpine
+    container_name: cellstudio-db
+    environment:
+      - POSTGRES_USER=cellstudio
+      - POSTGRES_PASSWORD=cellstudio_secret
+      - POSTGRES_DB=cellstudio
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - cellstudio_net
+
+networks:
+  cellstudio_net:
+    driver: bridge
+
+volumes:
+  pgdata:
